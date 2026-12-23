@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#FAF8FF">
+  <meta name="theme-color" content="#FFF9F5">
   <meta name="description" content="Amita's portfolio — AI and Data Science student exploring intelligent, data-driven solutions.">
   <title>Amita | AI &amp; Data Science</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,17 +13,17 @@
   <style>
     :root {
       color-scheme: light;
-      --purple: #6525C5;
-      --purple-dark: #35136F;
-      --lavender: #BFA0FF;
-      --lavender-light: #F0E8FF;
-      --background: #FAF8FF;
-      --ink: #17142F;
-      --muted: #716b85;
+      --orange: #F97316;
+      --orange-dark: #9A3412;
+      --orange-light: #FDBA74;
+      --orange-lightest: #FFF1E6;
+      --background: #FFF9F5;
+      --ink: #2F2118;
+      --muted: #7A6B62;
       --white: #FFFFFF;
-      --line: rgba(101, 37, 197, .13);
+      --line: rgba(249, 115, 22, .13);
       --glass: rgba(255, 255, 255, .72);
-      --shadow: 0 24px 70px rgba(53, 19, 111, .12);
+      --shadow: 0 24px 70px rgba(154, 52, 18, .12);
       --font-body: "Manrope", "Segoe UI", sans-serif;
       --font-mono: "DM Mono", Consolas, monospace;
       --nav-height: 78px;
@@ -56,9 +56,9 @@
       z-index: -2;
       inset: 0;
       background:
-        radial-gradient(ellipse at 12% 9%, rgba(191, 160, 255, .17), transparent 34rem),
-        radial-gradient(ellipse at 91% 40%, rgba(101, 37, 197, .07), transparent 31rem),
-        linear-gradient(180deg, #FAF8FF 0%, #fff 62%, #FAF8FF 100%);
+        radial-gradient(ellipse at 12% 9%, rgba(253, 186, 116, .17), transparent 34rem),
+        radial-gradient(ellipse at 91% 40%, rgba(249, 115, 22, .07), transparent 31rem),
+        linear-gradient(180deg, #FFF9F5 0%, #fff 62%, #FFF9F5 100%);
       content: "";
       pointer-events: none;
     }
@@ -83,12 +83,12 @@
     }
 
     ::selection {
-      background: rgba(191, 160, 255, .45);
-      color: var(--purple-dark);
+      background: rgba(253, 186, 116, .45);
+      color: var(--orange-dark);
     }
 
     :focus-visible {
-      outline: 3px solid var(--purple);
+      outline: 3px solid var(--orange);
       outline-offset: 4px;
     }
 
@@ -100,7 +100,7 @@
       padding: 10px 16px;
       transform: translateY(-160%);
       border-radius: 12px;
-      background: var(--purple-dark);
+      background: var(--orange-dark);
       color: var(--white);
       transition: transform .2s ease;
     }
@@ -119,8 +119,8 @@
       z-index: 10;
       top: 0;
       height: var(--nav-height);
-      border-bottom: 1px solid rgba(101, 37, 197, .08);
-      background: rgba(250, 248, 255, .83);
+      border-bottom: 1px solid rgba(249, 115, 22, .08);
+      background: rgba(255, 249, 245, .83);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
     }
@@ -145,7 +145,7 @@
     }
 
     .brand-mark {
-      color: var(--purple);
+      color: var(--orange);
       font-family: var(--font-mono);
       font-size: 1rem;
       font-weight: 500;
@@ -153,7 +153,7 @@
     }
 
     .brand-dot {
-      color: var(--purple);
+      color: var(--orange);
     }
 
     .nav-links {
@@ -170,7 +170,7 @@
       display: inline-flex;
       min-height: 44px;
       align-items: center;
-      color: #5e5871;
+      color: #6B5A4F;
       font-size: .88rem;
       font-weight: 700;
       transition: color .2s ease;
@@ -185,14 +185,14 @@
       transform: scaleX(0);
       transform-origin: left;
       border-radius: 4px;
-      background: linear-gradient(90deg, var(--purple), var(--lavender));
+      background: linear-gradient(90deg, var(--orange), var(--orange-light));
       content: "";
       transition: transform .25s ease;
     }
 
     .nav-link:hover,
     .nav-link[aria-current="page"] {
-      color: var(--purple);
+      color: var(--orange);
     }
 
     .nav-link:hover::after,
@@ -209,7 +209,7 @@
       border: 1px solid var(--line);
       border-radius: 14px;
       background: var(--white);
-      color: var(--purple-dark);
+      color: var(--orange-dark);
       cursor: pointer;
     }
 
@@ -230,8 +230,8 @@
       bottom: 0;
       left: 24%;
       background-image:
-        linear-gradient(rgba(101, 37, 197, .035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(101, 37, 197, .035) 1px, transparent 1px);
+        linear-gradient(rgba(249, 115, 22, .035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(249, 115, 22, .035) 1px, transparent 1px);
       background-size: 46px 46px;
       mask-image: linear-gradient(90deg, transparent, #000 28%, #000 80%, transparent);
       content: "";
@@ -245,11 +245,11 @@
       right: 2%;
       width: clamp(270px, 35vw, 470px);
       aspect-ratio: 1;
-      border: 1px solid rgba(101, 37, 197, .09);
+      border: 1px solid rgba(249, 115, 22, .09);
       border-radius: 50%;
       box-shadow:
-        0 0 0 28px rgba(191, 160, 255, .045),
-        0 0 0 70px rgba(191, 160, 255, .035);
+        0 0 0 28px rgba(253, 186, 116, .045),
+        0 0 0 70px rgba(253, 186, 116, .035);
       content: "";
       pointer-events: none;
     }
@@ -271,7 +271,7 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      color: var(--purple);
+      color: var(--orange);
       font-family: var(--font-mono);
       font-size: .76rem;
       font-weight: 500;
@@ -292,17 +292,17 @@
       gap: 8px;
       margin-bottom: 22px;
       padding: 8px 13px;
-      border: 1px solid rgba(101, 37, 197, .14);
+      border: 1px solid rgba(249, 115, 22, .14);
       border-radius: 999px;
       background: rgba(255, 255, 255, .68);
-      color: var(--purple-dark);
+      color: var(--orange-dark);
       font-family: var(--font-mono);
       font-size: .68rem;
       letter-spacing: .12em;
     }
 
     .about-badge i {
-      color: var(--purple);
+      color: var(--orange);
       font-size: .72rem;
     }
 
@@ -323,14 +323,14 @@
     }
 
     .gradient-name {
-      background: linear-gradient(110deg, #6525C5 15%, #9A5CF3 58%, #BFA0FF 100%);
+      background: linear-gradient(110deg, #F97316 15%, #FB923C 58%, #FDBA74 100%);
       background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     .hero-subtitle {
       margin: 18px 0 24px;
-      color: var(--purple-dark);
+      color: var(--orange-dark);
       font-size: clamp(1.05rem, 2vw, 1.3rem);
       font-weight: 700;
       letter-spacing: -.025em;
@@ -340,7 +340,7 @@
       max-width: 550px;
       margin-bottom: 30px;
       padding-left: 18px;
-      border-left: 3px solid var(--purple);
+      border-left: 3px solid var(--orange);
       color: var(--muted);
       font-size: clamp(.98rem, 1.4vw, 1.08rem);
       line-height: 1.85;
@@ -371,23 +371,23 @@
     }
 
     .button-primary {
-      background: linear-gradient(120deg, #6525C5, #8248DB);
-      box-shadow: 0 12px 26px rgba(101, 37, 197, .24);
+      background: linear-gradient(120deg, #F97316, #EA580C);
+      box-shadow: 0 12px 26px rgba(249, 115, 22, .24);
       color: var(--white);
     }
 
     .button-primary:hover {
-      box-shadow: 0 16px 32px rgba(101, 37, 197, .32);
+      box-shadow: 0 16px 32px rgba(249, 115, 22, .32);
     }
 
     .button-outline {
-      border-color: rgba(101, 37, 197, .32);
+      border-color: rgba(249, 115, 22, .32);
       background: rgba(255, 255, 255, .55);
-      color: var(--purple);
+      color: var(--orange);
     }
 
     .button-outline:hover {
-      background: var(--lavender-light);
+      background: var(--orange-lightest);
     }
 
     .hero-visual {
@@ -403,9 +403,9 @@
       z-index: -1;
       inset: 2% 4% 5%;
       transform: rotate(-8deg);
-      border: 1px solid rgba(101, 37, 197, .2);
+      border: 1px solid rgba(249, 115, 22, .2);
       border-radius: 46% 54% 56% 44% / 43% 46% 54% 57%;
-      background: linear-gradient(140deg, rgba(191, 160, 255, .44), rgba(255, 255, 255, .05) 62%);
+      background: linear-gradient(140deg, rgba(253, 186, 116, .44), rgba(255, 255, 255, .05) 62%);
       animation: orbit 12s ease-in-out infinite alternate;
     }
 
@@ -417,10 +417,10 @@
       padding: 7px;
       overflow: hidden;
       border-radius: 47% 47% 26px 26px / 35% 35% 26px 26px;
-      background: linear-gradient(145deg, #BFA0FF 0%, #6525C5 48%, #35136F 100%);
+      background: linear-gradient(145deg, #FDBA74 0%, #F97316 48%, #9A3412 100%);
       box-shadow:
-        0 28px 65px rgba(53, 19, 111, .2),
-        0 0 48px rgba(191, 160, 255, .35);
+        0 28px 65px rgba(154, 52, 18, .2),
+        0 0 48px rgba(253, 186, 116, .35);
     }
 
     .portrait-frame::after {
@@ -436,7 +436,7 @@
       width: 100%;
       height: 100%;
       border-radius: inherit;
-      background: linear-gradient(135deg, #e6d9ff, #f8f3ff);
+      background: linear-gradient(135deg, #FED7AA, #FFF7ED);
       object-fit: cover;
       object-position: center 32%;
     }
@@ -453,7 +453,7 @@
       border: 1px solid rgba(255, 255, 255, .76);
       border-radius: 14px;
       background: rgba(255, 255, 255, .82);
-      box-shadow: 0 12px 32px rgba(53, 19, 111, .1);
+      box-shadow: 0 12px 32px rgba(154, 52, 18, .1);
       backdrop-filter: blur(14px);
     }
 
@@ -474,7 +474,7 @@
       display: inline-flex !important;
       align-items: center;
       gap: 7px;
-      color: var(--purple-dark) !important;
+      color: var(--orange-dark) !important;
       font-family: var(--font-mono);
       font-size: .65rem !important;
     }
@@ -483,8 +483,8 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: #7b43d2;
-      box-shadow: 0 0 0 4px rgba(123, 67, 210, .12);
+      background: #EA580C;
+      box-shadow: 0 0 0 4px rgba(234, 88, 12, .12);
       content: "";
     }
 
@@ -493,7 +493,7 @@
       z-index: 2;
       border: 1px solid rgba(255, 255, 255, .2);
       border-radius: 15px;
-      box-shadow: 0 18px 42px rgba(35, 15, 75, .2);
+      box-shadow: 0 18px 42px rgba(67, 20, 7, .2);
       animation: float 5s ease-in-out infinite;
     }
 
@@ -502,8 +502,8 @@
       left: -9%;
       width: 174px;
       padding: 12px 14px 14px;
-      background: linear-gradient(145deg, #251443, #35136F);
-      color: #eee6ff;
+      background: linear-gradient(145deg, #431407, #9A3412);
+      color: #FFF7ED;
       font-family: var(--font-mono);
       font-size: .61rem;
       line-height: 1.8;
@@ -514,7 +514,7 @@
       align-items: center;
       gap: 5px;
       margin-bottom: 9px;
-      color: #c9b2f6;
+      color: #FED7AA;
       font-size: .53rem;
     }
 
@@ -522,11 +522,11 @@
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: #bfa0ff;
+      background: #FDBA74;
     }
 
-    .code-card .code-purple {
-      color: #d3a6ff;
+    .code-card .code-orange {
+      color: #FED7AA;
     }
 
     .code-card .code-green {
@@ -534,7 +534,7 @@
     }
 
     .code-card .code-muted {
-      color: #a99bc7;
+      color: #D6A88A;
     }
 
     .chart-card {
@@ -542,7 +542,7 @@
       bottom: 21%;
       width: 142px;
       padding: 12px 13px 10px;
-      border-color: rgba(101, 37, 197, .11);
+      border-color: rgba(249, 115, 22, .11);
       background: rgba(255, 255, 255, .88);
       animation-delay: -1.5s;
       backdrop-filter: blur(12px);
@@ -558,7 +558,7 @@
     }
 
     .chart-title i {
-      color: var(--purple);
+      color: var(--orange);
     }
 
     .chart-bars {
@@ -568,7 +568,7 @@
       gap: 6px;
       margin-top: 10px;
       padding-inline: 3px;
-      border-bottom: 1px solid rgba(101, 37, 197, .13);
+      border-bottom: 1px solid rgba(249, 115, 22, .13);
     }
 
     .chart-bars span {
@@ -576,7 +576,7 @@
       height: var(--bar-height);
       transform-origin: bottom;
       border-radius: 4px 4px 0 0;
-      background: linear-gradient(180deg, #BFA0FF, #6525C5);
+      background: linear-gradient(180deg, #FDBA74, #F97316);
       animation: bar-grow .8s both;
       animation-delay: var(--bar-delay);
     }
@@ -588,11 +588,11 @@
       width: 43px;
       height: 43px;
       place-items: center;
-      border: 1px solid rgba(101, 37, 197, .17);
+      border: 1px solid rgba(249, 115, 22, .17);
       border-radius: 14px;
       background: rgba(255, 255, 255, .84);
-      box-shadow: 0 12px 30px rgba(53, 19, 111, .1);
-      color: var(--purple);
+      box-shadow: 0 12px 30px rgba(154, 52, 18, .1);
+      color: var(--orange);
       font-family: var(--font-mono);
       font-size: .8rem;
       animation: float 6s ease-in-out infinite;
@@ -620,13 +620,13 @@
     }
 
     .network-art line {
-      stroke: #9a6be0;
+      stroke: #FB923C;
       stroke-width: 1;
     }
 
     .network-art circle {
-      fill: #6525C5;
-      filter: drop-shadow(0 0 4px rgba(101, 37, 197, .65));
+      fill: #F97316;
+      filter: drop-shadow(0 0 4px rgba(249, 115, 22, .65));
     }
 
     .particle {
@@ -635,8 +635,8 @@
       width: 5px;
       height: 5px;
       border-radius: 50%;
-      background: #9c68e8;
-      box-shadow: 0 0 14px 3px rgba(156, 104, 232, .35);
+      background: #FB923C;
+      box-shadow: 0 0 14px 3px rgba(251, 146, 60, .35);
       animation: particle-drift 7s ease-in-out infinite;
       pointer-events: none;
     }
@@ -681,10 +681,10 @@
       gap: 18px;
       padding: 25px 24px;
       overflow: hidden;
-      border: 1px solid rgba(101, 37, 197, .12);
+      border: 1px solid rgba(249, 115, 22, .12);
       border-radius: 20px;
       background: var(--glass);
-      box-shadow: 0 14px 42px rgba(53, 19, 111, .055);
+      box-shadow: 0 14px 42px rgba(154, 52, 18, .055);
       backdrop-filter: blur(14px);
       transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
     }
@@ -696,15 +696,15 @@
       width: 120px;
       height: 120px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(191, 160, 255, .24), transparent 68%);
+      background: radial-gradient(circle, rgba(253, 186, 116, .24), transparent 68%);
       content: "";
       pointer-events: none;
     }
 
     .feature-card:hover {
       transform: translateY(-7px);
-      border-color: rgba(101, 37, 197, .28);
-      box-shadow: 0 22px 52px rgba(53, 19, 111, .11);
+      border-color: rgba(249, 115, 22, .28);
+      box-shadow: 0 22px 52px rgba(154, 52, 18, .11);
     }
 
     .feature-icon {
@@ -713,16 +713,16 @@
       height: 48px;
       flex: 0 0 48px;
       place-items: center;
-      border: 1px solid rgba(101, 37, 197, .12);
+      border: 1px solid rgba(249, 115, 22, .12);
       border-radius: 15px;
-      background: linear-gradient(145deg, #F0E8FF, #fff);
-      color: var(--purple);
+      background: linear-gradient(145deg, #FFF1E6, #fff);
+      color: var(--orange);
       font-size: 1.05rem;
     }
 
     .feature-card h3 {
       margin: 0 0 5px;
-      color: var(--purple-dark);
+      color: var(--orange-dark);
       font-family: var(--font-mono);
       font-size: .83rem;
       letter-spacing: .09em;
@@ -743,9 +743,9 @@
 
     .section-soft {
       background:
-        radial-gradient(ellipse at 93% 15%, rgba(191, 160, 255, .17), transparent 29rem),
-        linear-gradient(180deg, rgba(240, 232, 255, .4), rgba(255, 255, 255, .8));
-      border-block: 1px solid rgba(101, 37, 197, .07);
+        radial-gradient(ellipse at 93% 15%, rgba(253, 186, 116, .17), transparent 29rem),
+        linear-gradient(180deg, rgba(255, 241, 230, .4), rgba(255, 255, 255, .8));
+      border-block: 1px solid rgba(249, 115, 22, .07);
     }
 
     .section-heading {
@@ -776,10 +776,10 @@
     }
 
     .glass-panel {
-      border: 1px solid rgba(101, 37, 197, .12);
+      border: 1px solid rgba(249, 115, 22, .12);
       border-radius: var(--radius);
       background: rgba(255, 255, 255, .75);
-      box-shadow: 0 18px 50px rgba(53, 19, 111, .06);
+      box-shadow: 0 18px 50px rgba(154, 52, 18, .06);
       backdrop-filter: blur(14px);
     }
 
@@ -803,10 +803,10 @@
       align-items: center;
       gap: 8px;
       padding: 8px 11px;
-      border: 1px dashed rgba(101, 37, 197, .24);
+      border: 1px dashed rgba(249, 115, 22, .24);
       border-radius: 10px;
-      background: rgba(240, 232, 255, .55);
-      color: #63527c;
+      background: rgba(255, 241, 230, .55);
+      color: #7A5A43;
       font-family: var(--font-mono);
       font-size: .72rem;
     }
@@ -818,7 +818,7 @@
     .journey-item {
       position: relative;
       padding: 0 0 22px 24px;
-      border-left: 1px solid rgba(101, 37, 197, .24);
+      border-left: 1px solid rgba(249, 115, 22, .24);
     }
 
     .journey-item:last-child {
@@ -834,8 +834,8 @@
       height: 9px;
       border: 2px solid var(--white);
       border-radius: 50%;
-      background: var(--purple);
-      box-shadow: 0 0 0 3px rgba(101, 37, 197, .13);
+      background: var(--orange);
+      box-shadow: 0 0 0 3px rgba(249, 115, 22, .13);
       content: "";
     }
 
@@ -882,12 +882,12 @@
       height: 44px;
       place-items: center;
       border-radius: 14px;
-      background: var(--lavender-light);
-      color: var(--purple);
+      background: var(--orange-lightest);
+      color: var(--orange);
     }
 
     .project-number {
-      color: rgba(101, 37, 197, .42);
+      color: rgba(249, 115, 22, .42);
       font-family: var(--font-mono);
       font-size: .7rem;
     }
@@ -913,10 +913,10 @@
     .tag {
       display: inline-flex;
       padding: 5px 9px;
-      border: 1px solid rgba(101, 37, 197, .13);
+      border: 1px solid rgba(249, 115, 22, .13);
       border-radius: 999px;
-      background: rgba(240, 232, 255, .62);
-      color: var(--purple-dark);
+      background: rgba(255, 241, 230, .62);
+      color: var(--orange-dark);
       font-family: var(--font-mono);
       font-size: .64rem;
     }
@@ -926,13 +926,13 @@
       align-items: center;
       gap: 7px;
       margin-top: 18px;
-      color: var(--purple);
+      color: var(--orange);
       font-size: .78rem;
       font-weight: 800;
     }
 
     .project-link:hover {
-      color: var(--purple-dark);
+      color: var(--orange-dark);
     }
 
     .skills-layout {
@@ -973,8 +973,8 @@
     .skill-tags span {
       padding: 7px 10px;
       border-radius: 9px;
-      background: #F6F1FF;
-      color: #574574;
+      background: #FFF5EC;
+      color: #7C4A25;
       font-size: .75rem;
     }
 
@@ -993,9 +993,9 @@
       border: 1px solid rgba(255, 255, 255, .25);
       border-radius: 30px;
       background:
-        radial-gradient(circle at 90% 15%, rgba(191, 160, 255, .3), transparent 19rem),
-        linear-gradient(125deg, #35136F, #6525C5 70%, #7441C4);
-      box-shadow: 0 28px 70px rgba(53, 19, 111, .21);
+        radial-gradient(circle at 90% 15%, rgba(253, 186, 116, .3), transparent 19rem),
+        linear-gradient(125deg, #9A3412, #F97316 70%, #C2410C);
+      box-shadow: 0 28px 70px rgba(154, 52, 18, .21);
       color: var(--white);
     }
 
@@ -1019,7 +1019,7 @@
     }
 
     .contact-copy .eyebrow {
-      color: #d7c4ff;
+      color: #FFD8B8;
     }
 
     .contact-copy h2 {
@@ -1064,7 +1064,7 @@
 
     .site-footer {
       padding-block: 22px 30px;
-      border-top: 1px solid rgba(101, 37, 197, .09);
+      border-top: 1px solid rgba(249, 115, 22, .09);
       color: var(--muted);
       font-size: .76rem;
     }
@@ -1081,7 +1081,7 @@
     }
 
     .footer-mark {
-      color: var(--purple);
+      color: var(--orange);
       font-family: var(--font-mono);
     }
 
@@ -1176,7 +1176,7 @@
         gap: 3px;
         padding: 10px;
         transform: translateY(-8px);
-        border: 1px solid rgba(101, 37, 197, .13);
+        border: 1px solid rgba(249, 115, 22, .13);
         border-radius: 18px;
         background: rgba(255, 255, 255, .96);
         box-shadow: var(--shadow);
@@ -1200,7 +1200,7 @@
 
       .nav-link:hover,
       .nav-link[aria-current="page"] {
-        background: #F5EEFF;
+        background: #FFEDD5;
       }
 
       .nav-link::after {
@@ -1440,10 +1440,10 @@
 
           <div class="float-card code-card" aria-hidden="true">
             <div class="code-topline"><i></i><i></i><i></i><span style="margin-left:5px">amita.py</span></div>
-            <div><span class="code-purple">class</span> <span class="code-green">Learner</span>:</div>
-            <div>&nbsp;&nbsp;<span class="code-purple">def</span> explore(self):</div>
+            <div><span class="code-orange">class</span> <span class="code-green">Learner</span>:</div>
+            <div>&nbsp;&nbsp;<span class="code-orange">def</span> explore(self):</div>
             <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-muted"># always curious</span></div>
-            <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-purple">return</span> <span class="code-green">"ideas"</span></div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-orange">return</span> <span class="code-green">"ideas"</span></div>
           </div>
 
           <div class="float-card chart-card" aria-hidden="true">
@@ -1592,22 +1592,65 @@
     <section class="contact-section container" id="contact" aria-labelledby="contact-title">
       <div class="contact-card reveal">
         <div class="contact-copy">
-          <span class="eyebrow">LET'S CONNECT</span>
-          <h2 id="contact-title">Have an idea to explore?</h2>
-          <p>I'm always happy to connect, learn, and talk about technology. Replace the links with your preferred contact details.</p>
+          <span class="eyebrow">CONTACT ME</span>
+          <h2 id="contact-title">Let's Build Something Together.</h2>
+          <p>Have an idea, opportunity, or just want to connect? I'd love to hear from you!</p>
         </div>
-        <div class="contact-links" aria-label="Contact links to customize">
-          <a class="contact-link" href="mailto:amitabs170@gmail.com"><i class="fa-regular fa-envelope" aria-hidden="true"></i> amitabs170@gmail.com</a>
-          <a class="contact-link" href="https://www.linkedin.com/in/amita-bindhu-15325b368/" target="_blank" rel="noreferrer"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i> LinkedIn profile</a>
-          <a class="contact-link" href="https://github.com/Amitabs170" target="_blank" rel="noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub profile</a>
-        </div>
+        <aside class="contact-links" aria-label="Contact information">
+          <a class="contact-link" href="mailto:amitabs170@gmail.com">
+            <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+            Email Address
+          </a>
+          <a class="contact-link" href="https://www.linkedin.com/in/amita-bindhu-15325b368/" target="_blank" rel="noreferrer">
+            <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+            LinkedIn Profile
+          </a>
+          <a class="contact-link" href="https://github.com/Amitabs170" target="_blank" rel="noreferrer">
+            <i class="fa-brands fa-github" aria-hidden="true"></i>
+            GitHub Profile
+          </a>
+          <p class="contact-link"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Location: India</p>
+        </aside>
+        <form class="contact-form" action="#" method="post">
+          <div>
+            <label for="full-name">Full Name</label>
+            <input id="full-name" name="fullName" type="text" placeholder="Enter your full name" required>
+          </div>
+          <div>
+            <label for="email-address">Email Address</label>
+            <input id="email-address" name="email" type="email" placeholder="Enter your email address" required>
+          </div>
+          <div>
+            <label for="subject">Subject</label>
+            <select id="subject" name="subject" required>
+              <option value="" selected disabled>Select a subject</option>
+              <option value="general-inquiry">General Inquiry</option>
+              <option value="project-collaboration">Project Collaboration</option>
+              <option value="internship-opportunity">Internship Opportunity</option>
+              <option value="job-opportunity">Job Opportunity</option>
+              <option value="technical-discussion">Technical Discussion</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div>
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" minlength="10" placeholder="Write your message here" required></textarea>
+          </div>
+          <button type="submit">Send Message</button>
+        </form>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>© <span id="current-year"></span> Amita. A portfolio in progress.</p>
+      <p>Designed &amp; Developed by Amita</p>
+      <nav aria-label="Footer social links">
+        <a href="https://github.com/Amitabs170" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/amita-bindhu-15325b368/" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a href="mailto:amitabs170@gmail.com">Email</a>
+      </nav>
+      <p>Copyright © <span id="current-year"></span> Amita</p>
       <p class="footer-mark">&lt; built with curiosity /&gt;</p>
     </div>
   </footer>
