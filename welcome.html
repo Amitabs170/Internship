@@ -1083,6 +1083,21 @@
       gap: 7px;
     }
 
+    .contact-honeypot {
+      position: absolute;
+      left: -10000px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
+    .contact-status {
+      margin: 0;
+      color: var(--orange-dark);
+      font-size: .82rem;
+      font-weight: 700;
+    }
+
     .contact-form label {
       color: var(--orange-dark);
       font-size: .82rem;
@@ -1710,7 +1725,7 @@
         <aside class="contact-links" aria-label="Contact information">
           <a class="contact-link" href="mailto:amitabs170@gmail.com">
             <i class="fa-regular fa-envelope" aria-hidden="true"></i>
-            Email Address
+            amitabs170@gmail.com
           </a>
           <a class="contact-link" href="https://www.linkedin.com/in/amita-bindhu-15325b368/" target="_blank" rel="noreferrer">
             <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
@@ -1722,14 +1737,18 @@
           </a>
           <p class="contact-link"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Location: India</p>
         </aside>
-        <form class="contact-form" action="#" method="post">
+        <form class="contact-form" action="/api/contact" method="post">
+          <div class="contact-honeypot" aria-hidden="true">
+            <label for="website">Leave this field blank</label>
+            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
           <div>
             <label for="full-name">Full Name</label>
-            <input id="full-name" name="fullName" type="text" placeholder="Enter your full name" required>
+            <input id="full-name" name="full_name" type="text" maxlength="100" placeholder="Enter your full name" required>
           </div>
           <div>
             <label for="email-address">Email Address</label>
-            <input id="email-address" name="email" type="email" placeholder="Enter your email address" required>
+            <input id="email-address" name="email" type="email" maxlength="150" placeholder="Enter your email address" required>
           </div>
           <div>
             <label for="subject">Subject</label>
@@ -1745,9 +1764,10 @@
           </div>
           <div>
             <label for="message">Message</label>
-            <textarea id="message" name="message" rows="5" minlength="10" placeholder="Write your message here" required></textarea>
+            <textarea id="message" name="message" rows="5" minlength="10" maxlength="5000" placeholder="Write your message here" required></textarea>
           </div>
           <button type="submit">Send Message</button>
+          <p class="contact-status" id="contact-status" role="status" aria-live="polite"></p>
         </form>
       </div>
     </section>
@@ -1777,6 +1797,55 @@
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       document.querySelector("#current-year").textContent = new Date().getFullYear();
+
+      const contactForm = document.querySelector(".contact-form");
+      const contactStatus = document.querySelector("#contact-status");
+      contactForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        if (!contactForm.reportValidity()) return;
+
+        const submitButton = contactForm.querySelector('button[type="submit"]');
+        const originalButtonText = submitButton.textContent;
+        const formData = new FormData(contactForm);
+        const payload = {
+          full_name: String(formData.get("full_name") || ""),
+          email: String(formData.get("email") || ""),
+          subject: String(formData.get("subject") || ""),
+          message: String(formData.get("message") || ""),
+          website: String(formData.get("website") || "")
+        };
+
+        submitButton.disabled = true;
+        submitButton.textContent = "Sending...";
+        contactStatus.textContent = "Sending your message...";
+
+        try {
+          const response = await fetch(contactForm.action, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Accept": "application/json"
+            },
+            body: JSON.stringify(payload)
+          });
+          const result = await response.json();
+
+          if (!response.ok || !result.success || !result.stored) {
+            contactStatus.textContent = "Sorry, something went wrong. Please try again later.";
+            return;
+          }
+
+          contactForm.reset();
+          contactStatus.textContent = result.notification_sent
+            ? "Thank you! Your message has been sent successfully. I'll get back to you soon."
+            : "Your message has been received and saved successfully. There was a temporary email notification issue.";
+        } catch {
+          contactStatus.textContent = "Sorry, something went wrong. Please try again later.";
+        } finally {
+          submitButton.disabled = false;
+          submitButton.textContent = originalButtonText;
+        }
+      });
 
       const closeMenu = () => {
         navigation.classList.remove("is-open");
