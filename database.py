@@ -38,6 +38,13 @@ def _connect() -> sqlite3.Connection:
             FOREIGN KEY (contact_id) REFERENCES contact_messages(id)
                 ON DELETE CASCADE
         );
+
+        CREATE TABLE IF NOT EXISTS admin_users (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            username TEXT NOT NULL UNIQUE,
+            password_hash TEXT NOT NULL,
+            created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+        );
         """
     )
     return connection
@@ -152,16 +159,137 @@ def get_contact_message(contact_id: int) -> dict[str, Any] | None:
         connection.close()
 
 
-def get_contact_messages() -> list[dict[str, Any]]:
+def get_email_notification_status(contact_id: int) -> str | None:
     connection = _connect()
     try:
-        rows = connection.execute(
+        row = connection.execute(
+            """
+            SELECT status
+            FROM contact_email_notifications
+            WHERE contact_id = ?
+            """,
+            (contact_id,),
+        ).fetchone()
+        return row["status"] if row is not None else None
+    finally:
+        connection.close()
+
+
+def get_contact_messages(
+    limit: int | None = None, offset: int = 0
+) -> list[dict[str, Any]]:
+    connection = _connect()
+    try:
+        query = """
+            SELECT id, full_name, email, subject, message, created_at
+            FROM contact_messages
+            ORDER BY created_at DESC, id DESC
+        """
+        parameters: tuple[int, ...] = ()
+        if limit is not None:
+            query += " LIMIT ? OFFSET ?"
+            parameters = (limit, offset)
+        rows = connection.execute(query, parameters).fetchall()
+        return [dict(row) for row in rows]
+    finally:
+        connection.close()
+
+
+def get_admin_user_by_username(username: str) -> dict[str, Any] | None:
+    connection = _connect()
+    try:
+        row = connection.execute(
+            """
+            SELECT id, username, password_hash
+            FROM admin_users
+            WHERE username = ?
+            """,
+            (username,),
+        ).fetchone()
+        return dict(row) if row is not None else None
+    finally:
+        connection.close()
+
+
+def get_admin_user_by_id(admin_id: int) -> dict[str, Any] | None:
+    connection = _connect()
+    try:
+        row = connection.execute(
+            "SELECT id, username FROM admin_users WHERE id = ?",
+            (admin_id,),
+        ).fetchone()
+        return dict(row) if row is not None else None
+    finally:
+        connection.close()
+
+
+def save_admin_user(username: str, password_hash: str) -> None:
+    connection = _connect()
+    try:
+        connection.execute(
+            """
+            INSERT INTO admin_users (username, password_hash)
+            VALUES (?, ?)
+            ON CONFLICT(username) DO UPDATE
+            SET password_hash = excluded.password_hash
+            """,
+            (username, password_hash),
+        )
+        connection.commit()
+    except Exception:
+        connection.rollback()
+        raise
+    finally:
+        connection.close()
+
+
+def get_admin_user_count() -> int:
+    connection = _connect()
+    try:
+        return int(
+            connection.execute("SELECT COUNT(*) FROM admin_users").fetchone()[0]
+        )
+    finally:
+        connection.close()
+
+
+def get_dashboard_stats() -> dict[str, Any]:
+    connection = _connect()
+    try:
+        message_count = int(
+            connection.execute("SELECT COUNT(*) FROM contact_messages").fetchone()[0]
+        )
+        admin_count = int(
+            connection.execute("SELECT COUNT(*) FROM admin_users").fetchone()[0]
+        )
+        latest_row = connection.execute(
             """
             SELECT id, full_name, email, subject, message, created_at
             FROM contact_messages
             ORDER BY created_at DESC, id DESC
+            LIMIT 1
             """
-        ).fetchall()
-        return [dict(row) for row in rows]
+        ).fetchone()
+        return {
+            "total_messages": message_count,
+            "total_records": message_count + admin_count,
+            "latest_message": dict(latest_row) if latest_row is not None else None,
+        }
+    finally:
+        connection.close()
+
+
+def delete_contact_message(message_id: int) -> bool:
+    connection = _connect()
+    try:
+        cursor = connection.execute(
+            "DELETE FROM contact_messages WHERE id = ?",
+            (message_id,),
+        )
+        connection.commit()
+        return cursor.rowcount == 1
+    except Exception:
+        connection.rollback()
+        raise
     finally:
         connection.close()

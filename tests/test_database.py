@@ -8,6 +8,7 @@ from database import (
     claim_email_notification,
     get_contact_message,
     get_contact_messages,
+    get_email_notification_status,
     insert_contact_message,
     update_email_notification,
 )
@@ -34,10 +35,12 @@ class SQLiteDatabaseTests(unittest.TestCase):
         saved = insert_contact_message(self.contact)
         self.assertTrue(self.database_path.exists())
         self.assertTrue(claim_email_notification(saved["id"], "pending"))
+        self.assertEqual(get_email_notification_status(saved["id"]), "sending")
         update_email_notification(saved["id"], "failed", "SMTPException")
 
         self.assertTrue(claim_email_notification(saved["id"], "failed"))
         self.assertFalse(claim_email_notification(saved["id"], "failed"))
+        self.assertEqual(get_email_notification_status(saved["id"]), "sending")
 
         stored = get_contact_message(saved["id"])
         self.assertIsNotNone(stored)
